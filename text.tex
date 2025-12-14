@@ -1,0 +1,53 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{cite}
+
+\begin{document}
+
+\title{Automated Cognitive Assessment and Deep Learning-Based Alzheimer’s Disease Risk Prediction Using a Web-Based Platform}
+
+\author{
+\IEEEauthorblockN{Your Name}
+\IEEEauthorblockA{Department / Institution \\
+Email: your.email@example.com}
+}
+
+\maketitle
+
+\begin{abstract}
+This research presents an automated cognitive assessment system for the prediction of Alzheimer's disease (AD), developed as a web-based platform accessible globally. The system implements standard cognitive tests such as MoCA, automates score calculation via an algorithm, and integrates voice analysis using deep learning to evaluate AD risk with accuracy and efficiency. This approach overcomes limitations of manual assessments by saving time, reducing operational costs, and enabling remote testing with downloadable reports for clinicians. Our deep learning model, trained on standard datasets, outputs a risk probability score ranging from 0--100. The system leverages MERN stack for web deployment and tools like TensorFlow and Google Colab for model development. This work fills the gap in automating cognitive tests for more precise AD risk prediction.
+\end{abstract}
+
+\section{Introduction}
+Alzheimer's disease (AD) is a progressive neurodegenerative disorder characterized by cognitive decline and memory loss. Early and accurate diagnosis is crucial to managing disease progression. Conventional diagnostic methods often rely on costly and invasive procedures such as MRI scans or cerebrospinal fluid analysis. Cognitive assessments like the Montreal Cognitive Assessment (MoCA) have proven effective but require manual scoring by clinicians, which is time-consuming and limits accessibility.
+
+This research focuses on developing an automated cognitive assessment platform that allows patients to take cognitive tests remotely, significantly reducing the time and cost associated with traditional methods. The automated scores are generated using algorithms based on standard cognitive tests and combined with voice analysis through a deep learning model to predict AD risk. Our solution is user-friendly, accessible via a web platform, and provides downloadable reports for doctors to review cognitive scores efficiently. Unlike existing works focusing on imaging or biochemical markers, this research innovates by automating the cognitive testing process and integrating data analytics and deep learning techniques for risk prediction.
+
+\section{Materials and Methods}
+
+\subsection{Data Collection and Preprocessing}
+The system utilizes cognitive test data following conventional standards like MoCA and collects patient data relevant for AD prediction. A publicly available Alzheimer's disease dataset was used for training the deep learning model. Voice recordings were captured for supplemental analysis.
+
+\subsection{Algorithmic Scoring of Cognitive Tests}
+The algorithm implements multiple cognitive subtests including memory recall, selective attention, serial 7 subtraction, trail making, clock drawing, language naming, orientation, and similarity abstraction tasks. Scores are computed based on patient responses.
+
+\subsection{Deep Learning Model}
+A neural network was developed using TensorFlow in Google Colab. Input features include cognitive scores and patient metadata, normalized and encoded as required. The output is a probability score indicating the risk of AD categorized into low, medium, and high risk.
+
+\subsection{Web Platform Development}
+The MERN (MongoDB, Express, React, Node.js) stack was used to build a user-friendly website, enabling patients to register, complete cognitive tests remotely, and receive immediate scoring. Doctors can access patient scores and generate downloadable reports for clinical use.
+
+\section{Results and Discussion}
+The proposed system enables remote administration of cognitive tests with automated scoring that reduces manual effort and saves time. The deep learning model achieved strong accuracy in classifying AD risk using cognitive and voice data. The web platform demonstrated robustness and scalability, promoting easy access worldwide.
+
+Compared to traditional diagnostic methods relying on MRI or cerebrospinal fluid analysis, the proposed approach is more accessible and cost-effective while maintaining accuracy. The inclusion of voice analysis further improves predictive performance, highlighting the potential of multimodal data.
+
+\section{Conclusion}
+This study successfully developed an automated cognitive assessment system that predicts Alzheimer's disease risk using algorithmic scoring and deep learning-based voice analysis. The web-based platform facilitates remote, efficient testing with clinical report generation, addressing limitations of existing diagnostic methods. Future work involves expanding dataset diversity and refining model accuracy for clinical deployment.
+
+\section*{References}
+% Add your own references here in IEEE format.
+
+\end{document}

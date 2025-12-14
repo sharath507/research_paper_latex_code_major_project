@@ -1,0 +1,205 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{cite}
+
+\begin{document}
+
+\title{Automated Cognitive Assessment and Deep Learning-Based Alzheimer’s Disease Risk Prediction Using a Web-Based Platform}
+
+\author{\IEEEauthorblockN{Sharath Y \and Davan T C}\\
+\IEEEauthorblockA{The National Institute of Engineering}\\
+\thanks{Guided by Prianka R V, Assistant Professor}}
+
+\maketitle
+
+\begin{abstract}
+This research presents an automated cognitive assessment system for the prediction of Alzheimer's disease (AD), developed as a web-based platform accessible globally. The system implements standard cognitive tests such as MoCA, automates score calculation via an algorithm, and integrates voice analysis using deep learning to evaluate AD risk with accuracy and efficiency. This approach overcomes limitations of manual assessments by saving time, reducing operational costs, and enabling remote testing with downloadable reports for clinicians. Our deep learning model, trained on standard datasets, outputs a risk probability score ranging from 0--100. The system leverages MERN stack for web deployment and tools like TensorFlow and Google Colab for model development. This work fills the gap in automating cognitive tests for more precise AD risk prediction.
+\end{abstract}
+
+\section{Introduction}
+Alzheimer's disease (AD) is a progressive neurodegenerative disorder characterized by cognitive decline and memory loss. Early and accurate diagnosis is crucial to managing disease progression. Conventional diagnostic methods often rely on costly and invasive procedures such as MRI scans or cerebrospinal fluid analysis. Cognitive assessments like the Montreal Cognitive Assessment (MoCA) have proven effective but require manual scoring by clinicians, which is time-consuming and limits accessibility.
+
+This research focuses on developing an automated cognitive assessment platform that allows patients to take cognitive tests remotely, significantly reducing the time and cost associated with traditional methods. The automated scores are generated using algorithms based on standard cognitive tests and combined with voice analysis through a deep learning model to predict AD risk. Our solution is user-friendly, accessible via a web platform, and provides downloadable reports for doctors to review cognitive scores efficiently. Unlike existing works focusing on imaging or biochemical markers, this research innovates by automating the cognitive testing process and integrating data analytics and deep learning techniques for risk prediction.
+
+\section{Materials and Methods}
+
+\subsection{Data Collection and Preprocessing}
+The system utilizes cognitive test data following conventional standards like MoCA and collects patient data relevant for AD prediction. A publicly available Alzheimer's disease dataset was used for training the deep learning model. Voice recordings were captured for supplemental analysis.
+
+\subsection{Algorithmic Scoring of Cognitive Tests}
+The algorithm implements multiple cognitive subtests including memory recall, selective attention, serial 7 subtraction, trail making, clock drawing, language naming, orientation, and similarity abstraction tasks. Scores are computed based on patient responses.
+
+\subsection{Deep Learning Model}
+A neural network was developed using TensorFlow in Google Colab. Input features include cognitive scores and patient metadata, normalized and encoded as required. The output is a probability score indicating the risk of AD categorized into low, medium, and high risk.
+
+\subsection{Web Platform Development}
+The MERN (MongoDB, Express, React, Node.js) stack was used to build a user-friendly website, enabling patients to register, complete cognitive tests remotely, and receive immediate scoring. Doctors can access patient scores and generate downloadable reports for clinical use.
+
+\section{Mathematical Formulation of Cognitive Scoring}
+
+\subsection{Memory Recall (3-word recall)}
+Let $u_i$ be the user word and $t_i$ the target word for item $i$.
+\begin{align}
+ c &= \sum_{i=1}^{3} \mathbf{1}[\mathrm{lower}(u_i) \ \text{contains}\ \mathrm{lower}(t_i)] \\
+ S_{\text{memory}} &= \frac{c}{3} \times 100
+\end{align}
+
+\subsection{Letter A Tap (Selective Attention)}
+Let $T$ be the total number of letter ``A'' occurrences in the sequence, and $C$ be the number of correct taps.
+\begin{align}
+ A &= \frac{C}{T} \times 100
+\end{align}
+Score:
+\begin{equation}
+ S_{\text{letter}}=
+ \begin{cases}
+ 100, & A \ge 90, \\
+ 80,  & 80 \le A < 90, \\
+ 60,  & 70 \le A < 80, \\
+ 40,  & 60 \le A < 70, \\
+ 20,  & A < 60.
+ \end{cases}
+\end{equation}
+
+\subsection{Serial 7 Subtraction}
+Given expected--answer pairs $(e_k, a_k)$ for $k=1,\dots,n$,
+\begin{align}
+ c &= \sum_{k=1}^{n} \mathbf{1}[a_k = e_k], &
+ S_{\text{serial}} &= \frac{c}{n} \times 100.
+\end{align}
+
+\subsection{Trail Making Test}
+Starting score:
+\begin{equation}
+ S = 100.
+\end{equation}
+Time penalty:
+\begin{equation}
+ \text{if } t > 300,\quad S := S - 0.1\, (t - 300).
+\end{equation}
+Severe delay rule:
+\begin{equation}
+ \text{if } t > 600,\quad S := \max(S - 30,\, 10).
+\end{equation}
+Error penalty:
+\begin{equation}
+ S := S - 5 \times \text{errors}.
+\end{equation}
+Final score:
+\begin{equation}
+ S_{\text{trail}} = \max(0,\, S).
+\end{equation}
+
+\subsection{Clock Drawing Test (11:10)}
+Expected pointer angles:
+\begin{align}
+ \theta_{\text{min,exp}} &= 2\pi \cdot \frac{10}{60}, &
+ \theta_{\text{hour,exp}} &= 2\pi \cdot \frac{11 + 10/60}{12}.
+\end{align}
+Circular distance between angles $a,b$:
+\begin{equation}
+ d(a,b) = \min\bigl(|a-b|,\; 2\pi - |a-b|\bigr).
+\end{equation}
+Errors in degrees:
+\begin{align}
+ E_{\text{min}} &= d(\theta_{\text{min}}, \theta_{\text{min,exp}})\cdot\frac{180}{\pi}, &
+ E_{\text{hour}} &= d(\theta_{\text{hour}}, \theta_{\text{hour,exp}})\cdot\frac{180}{\pi}.
+\end{align}
+Minute-hand score:
+\begin{equation}
+ S_{\text{min}}=
+ \begin{cases}
+ 50\left(1 - \dfrac{E_{\text{min}}}{15^{\circ}}\right), & E_{\text{min}} < 15^{\circ},\\[4pt]
+ 0, & \text{otherwise.}
+ \end{cases}
+\end{equation}
+Hour-hand score:
+\begin{equation}
+ S_{\text{hour}}=
+ \begin{cases}
+ 50\left(1 - \dfrac{E_{\text{hour}}}{30^{\circ}}\right), & E_{\text{hour}} < 30^{\circ},\\[4pt]
+ 0, & \text{otherwise.}
+ \end{cases}
+\end{equation}
+Final clock score:
+\begin{equation}
+ S_{\text{clock}} = \min\bigl(100,\; \max\bigl(0,\; S_{\text{min}} + S_{\text{hour}}\bigr)\bigr).
+\end{equation}
+
+\subsection{Image Naming (3 objects)}
+Expected objects: lion, rhino, camel. Let $a_i$ be the answer to object $i$.
+\begin{align}
+ c &= \sum_{i=0}^{2} \mathbf{1}[\mathrm{lower}(a_i)\ \text{contains expected}_i], &
+ S_{\text{language}} &= \frac{c}{3} \times 100.
+\end{align}
+
+\subsection{Orientation (6 items)}
+Each correct item contributes $\frac{100}{6}$ points.
+If $N_{\text{correct}}$ is the number of correct orientation items, then
+\begin{equation}
+ S_{\text{orientation}} = \min\left(100,\; \frac{100}{6}\, N_{\text{correct}}\right).
+\end{equation}
+
+\subsection{Similarity (Abstraction; 2 questions)}
+Let $s_1$ and $s_2$ be the scores for the two similarity questions (maximum 50 each). Then
+\begin{equation}
+ S_{\text{similarity}} = \min(100,\; s_1 + s_2).
+\end{equation}
+
+\subsection{Aggregated Domain Scores}
+\paragraph{Attention}
+\begin{equation}
+ S_{\text{attention}}=
+ \begin{cases}
+ \dfrac{S_{\text{letter}} + S_{\text{serial}}}{2}, & \text{if both are available},\\[6pt]
+ S_{\text{letter}} \text{ or } S_{\text{serial}}, & \text{if only one is available.}
+ \end{cases}
+\end{equation}
+\paragraph{Visuospatial}
+\begin{equation}
+ S_{\text{visuo}}=
+ \begin{cases}
+ \dfrac{S_{\text{trail}} + S_{\text{clock}}}{2}, & \text{if both are available},\\[6pt]
+ S_{\text{trail}} \text{ or } S_{\text{clock}}, & \text{if only one is available.}
+ \end{cases}
+\end{equation}
+
+\subsection{Total Cognitive Score}
+Weights:
+\begin{align}
+ w_{\text{memory}} &= 0.25, & w_{\text{attention}} &= 0.20, & w_{\text{orientation}} &= 0.20, \\
+ w_{\text{visuo}} &= 0.15, & w_{\text{language}}  &= 0.10, & w_{\text{similarity}} &= 0.10.
+\end{align}
+Let $S_c$ be the score of component $c$. The raw weighted score is
+\begin{equation}
+ S_{\text{total\_raw}} = w_{\text{memory}} S_{\text{memory}} + w_{\text{attention}} S_{\text{attention}} + w_{\text{orientation}} S_{\text{orientation}} + w_{\text{visuo}} S_{\text{visuo}} + w_{\text{language}} S_{\text{language}} + w_{\text{similarity}} S_{\text{similarity}}.
+\end{equation}
+The final total score is
+\begin{equation}
+ S_{\text{total}} = \min\Bigl(100,\; \max\bigl(0,\; \operatorname{round}(S_{\text{total\_raw}})\bigr)\Bigr).
+\end{equation}
+
+\subsection{Cognitive Risk Level}
+\begin{equation}
+ \text{risk} =
+ \begin{cases}
+ \text{low}, & S_{\text{total}} \ge 80,\\
+ \text{medium}, & 60 \le S_{\text{total}} < 80,\\
+ \text{high}, & S_{\text{total}} < 60.
+ \end{cases}
+\end{equation}
+
+\section{Results and Discussion}
+The proposed system enables remote administration of cognitive tests with automated scoring that reduces manual effort and saves time. The deep learning model achieved strong accuracy in classifying AD risk using cognitive and voice data. The web platform demonstrated robustness and scalability, promoting easy access worldwide.
+
+Compared to traditional diagnostic methods relying on MRI or cerebrospinal fluid analysis, the proposed approach is more accessible and cost-effective while maintaining accuracy. The inclusion of voice analysis further improves predictive performance, highlighting the potential of multimodal data.
+
+\section{Conclusion}
+This study successfully developed an automated cognitive assessment system that predicts Alzheimer's disease risk using algorithmic scoring and deep learning-based voice analysis. The web-based platform facilitates remote, efficient testing with clinical report generation, addressing limitations of existing diagnostic methods. Future work involves expanding dataset diversity and refining model accuracy for clinical deployment.
+
+\section*{References}
+% Add your references here in IEEE format.
+
+\end{document}

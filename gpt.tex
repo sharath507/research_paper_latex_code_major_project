@@ -1,0 +1,205 @@
+\documentclass[conference]{IEEEtran}
+
+% -------------------- PACKAGES --------------------
+\usepackage{amsmath, amssymb}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{textcomp}
+\usepackage{url}
+
+% -------------------- TITLE & AUTHORS --------------------
+\title{Alzheimer's Disease Detection Using Automated Cognitive and Speech Analysis}
+
+\author{
+\IEEEauthorblockN{Sharath Y, Davan T C}
+\IEEEauthorblockA{
+Department of Computer Science and Engineering\\
+The National Institute of Engineering, Mysuru, India
+}
+\and
+\IEEEauthorblockN{Priyanka R V}
+\IEEEauthorblockA{
+Project Guide\\
+Department of Computer Science and Engineering\\
+The National Institute of Engineering, Mysuru, India
+}
+}
+
+\begin{document}
+\maketitle
+
+% -------------------- ABSTRACT --------------------
+\begin{abstract}
+This research presents an automated cognitive assessment system for the prediction of Alzheimer's disease (AD), developed as a web-based platform accessible globally. The system implements standard cognitive tests such as MoCA, automates score calculation via an algorithm, and integrates voice analysis using deep learning to evaluate AD risk with accuracy and efficiency. This approach overcomes limitations of manual assessments by saving time, reducing operational costs, and enabling remote testing with downloadable reports for clinicians. Our deep learning model, trained on standard datasets, outputs a risk probability score ranging from 0--100. The system leverages MERN stack for web deployment and tools like TensorFlow and Google Colab for model development. This work fills the gap in automating cognitive tests for more precise AD risk prediction.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Alzheimer’s disease, Cognitive assessment, Speech analysis, Deep learning, Automated diagnosis
+\end{IEEEkeywords}
+
+% -------------------- INTRODUCTION --------------------
+\section{Introduction}
+Alzheimer's disease (AD) is a progressive neurodegenerative disorder characterized by cognitive decline and memory loss. Early and accurate diagnosis is crucial to managing disease progression. Conventional diagnostic methods often rely on costly and invasive procedures such as MRI scans or cerebrospinal fluid analysis. Cognitive assessments like the Montreal Cognitive Assessment (MoCA) have proven effective but require manual scoring by clinicians, which is time-consuming and limits accessibility.
+
+This research focuses on developing an automated cognitive assessment platform that allows patients to take cognitive tests remotely, significantly reducing the time and cost associated with traditional methods. The automated scores are generated using algorithms based on standard cognitive tests, and combined with voice analysis through a deep learning model to predict AD risk. Our solution is user-friendly, accessible via a web platform, and provides downloadable reports for doctors to review cognitive scores efficiently. Unlike existing works mainly focusing on imaging or biochemical markers, this research innovates by automating the cognitive testing process and integrating data analytics and deep learning techniques for risk prediction.
+
+\section{Materials and Methods}
+\subsection{Data Collection and Preprocessing}
+The system utilizes cognitive test data following conventional standards like MoCA and collects personal patient data relevant for AD prediction. A publicly available Alzheimer's disease dataset was used for training the deep learning model. Voice recordings were also captured for supplemental analysis.
+
+\subsection{Algorithmic Scoring of Cognitive Tests}
+The algorithm implements multiple cognitive subtests including memory recall, selective attention, serial 7 subtraction, trail making, clock drawing, language naming, orientation, and similarity abstraction tasks. Scores are computed based on patient responses, according to the pseudo-formulas shown below (formulas defined later with LaTeX).
+
+\subsection{Deep Learning Model}
+A deep neural network was developed using TensorFlow in Google Colab. The model input features include cognitive scores and patient metadata, normalized and encoded as required. The model outputs a probability score indicating the risk of AD, classified into low, medium, and high-risk categories.
+
+\subsection{Web Platform Development}
+The MERN (MongoDB, Express, React, Node.js) stack was used to build a user-friendly website, enabling patients to register, complete cognitive tests remotely, and receive immediate scoring. Doctors can access patient scores and generate downloadable reports for clinical use.
+
+% -------------------- MATHEMATICAL FORMULATION --------------------
+\section{Mathematical Formulation of Cognitive Scoring}
+
+\subsection{Memory Recall (3-Word Recall)}
+\begin{equation}
+c = \sum_{i=1}^{3} \mathbf{1}\left[\text{lower}(u_i) = \text{lower}(t_i)\right]
+\end{equation}
+
+\begin{equation}
+S_{\text{memory}} = \frac{c}{3} \times 100
+\end{equation}
+
+\subsection{Letter A Tap (Selective Attention)}
+\begin{equation}
+A = \frac{C}{T} \times 100
+\end{equation}
+
+\begin{equation}
+S_{\text{letter}} =
+\begin{cases}
+100, & A \ge 90 \\
+80,  & 80 \le A < 90 \\
+60,  & 70 \le A < 80 \\
+40,  & 60 \le A < 70 \\
+20,  & A < 60
+\end{cases}
+\end{equation}
+
+\subsection{Serial 7 Subtraction}
+\begin{equation}
+c = \sum_{k=1}^{n} \mathbf{1}[a_k = e_k]
+\end{equation}
+
+\begin{equation}
+S_{\text{serial}} = \frac{c}{n} \times 100
+\end{equation}
+
+\subsection{Trail Making Test}
+Initial score:
+\begin{equation}
+S = 100
+\end{equation}
+
+Time penalty:
+\begin{equation}
+S = S - 0.1(t - 300), \quad t > 300
+\end{equation}
+
+Severe delay:
+\begin{equation}
+S = \max(S - 30, 10), \quad t > 600
+\end{equation}
+
+Error penalty:
+\begin{equation}
+S = S - 5 \times \text{errors}
+\end{equation}
+
+Final score:
+\begin{equation}
+S_{\text{trail}} = \max(0, S)
+\end{equation}
+
+\subsection{Clock Drawing Test (11:10)}
+\begin{equation}
+\theta_{\text{min}}^{\text{exp}} = 2\pi \cdot \frac{10}{60}
+\end{equation}
+
+\begin{equation}
+\theta_{\text{hour}}^{\text{exp}} = 2\pi \cdot \frac{11 + 10/60}{12}
+\end{equation}
+
+\begin{equation}
+d(a,b) = \min(|a-b|, 2\pi - |a-b|)
+\end{equation}
+
+\begin{equation}
+E_{\text{min}} = d(\theta_{\text{min}}, \theta_{\text{min}}^{\text{exp}})\cdot \frac{180}{\pi}
+\end{equation}
+
+\begin{equation}
+E_{\text{hour}} = d(\theta_{\text{hour}}, \theta_{\text{hour}}^{\text{exp}})\cdot \frac{180}{\pi}
+\end{equation}
+
+\begin{equation}
+S_{\text{clock}} = \min\left(100,\; S_{\text{min}} + S_{\text{hour}}\right)
+\end{equation}
+
+\subsection{Total Cognitive Score}
+\begin{equation}
+S_{\text{total}} = \sum_{c} w_c \cdot S_c
+\end{equation}
+
+\subsection{Risk Classification}
+\begin{equation}
+\text{Risk} =
+\begin{cases}
+\text{Low}, & S_{\text{total}} \ge 80 \\
+\text{Medium}, & 60 \le S_{\text{total}} < 80 \\
+\text{High}, & S_{\text{total}} < 60
+\end{cases}
+\end{equation}
+
+% -------------------- CONCLUSION --------------------
+\section{Results and Discussion}
+The proposed system enables remote administration of cognitive tests with automated scoring that reduces manual effort and saves time. The deep learning prediction model achieved promising accuracy in classifying AD risk by analyzing cognitive scores and voice data. The web platform demonstrated robustness and scalability, promoting easy access worldwide. Compared to traditional methods relying heavily on MRI or cerebrospinal fluid analysis, our approach provides an accessible, cost-effective alternative without compromising accuracy. It also enhances patient comfort by allowing assessments outside clinical settings. The integration of voice analysis further improves predictive performance, demonstrating the potential of multimodal data.
+
+\section{Conclusion}
+This study successfully developed an automated cognitive assessment system that predicts Alzheimer's disease risk using algorithmic scoring and deep learning-based voice analysis. The web-based platform facilitates remote, efficient testing with clinical report generation, addressing limitations of existing diagnostic methods. Future work will focus on expanding dataset diversity and refining model accuracy for deployment in real-world clinical environments.
+
+% -------------------- REFERENCES --------------------
+\begin{thebibliography}{20}
+
+\bibitem{gao2024}
+Q. Gao et al., “Machine learning models for diagnosing Alzheimer’s disease using cognitive assessment,” \emph{PMC}, 2024.
+
+\bibitem{rehman2024}
+S. U. Rehman et al., “AI-based tool for early detection of Alzheimer’s disease,” \emph{ScienceDirect}, 2024.
+
+\bibitem{tripathi2024}
+T. Tripathi and R. Kumar, “ML-based quantitative analysis of linguistic and speech features for cognitive impairment detection,” 2024.
+
+\bibitem{bazarbekov2024}
+I. Bazarbekov et al., “A review of AI methods for Alzheimer’s disease detection using speech and language,” \emph{ScienceDirect}, 2024.
+
+\bibitem{huang2024}
+L. Huang et al., “Automatic speech analysis for detecting cognitive decline,” \emph{Frontiers in Public Health}, 2024.
+
+\bibitem{ahn2023}
+K. Ahn, “Deep learning of speech data for early detection of Alzheimer’s disease,” \emph{PMC}, 2023.
+
+\bibitem{luz2020}
+S. Luz et al., “Alzheimer’s dementia recognition through spontaneous speech,” \emph{Interspeech}, 2020.
+
+\bibitem{luz2021}
+S. Luz et al., “Detecting cognitive decline using speech only,” \emph{Interspeech}, 2021.
+
+\bibitem{liu2022}
+S. Liu et al., “Generalizable deep learning model for early Alzheimer’s disease detection,” \emph{Nature}, 2022.
+
+\bibitem{fraser2016}
+K. C. Fraser et al., “Linguistic features identify Alzheimer’s disease in narrative speech,” \emph{JAD}, 2016.
+
+\end{thebibliography}
+
+\end{document}
